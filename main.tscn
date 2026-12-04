@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cafo11jblajgm"]
+
+[ext_resource type="Script" uid="uid://c7m6eti44d03b" path="res://lada_car.gd" id="1_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://ovc55pg3rvq7" path="res://george.png" id="2_lquwl"]
+[ext_resource type="Texture2D" uid="uid://dn4xww1py4c6q" path="res://jiga.png" id="3_7mycd"]
+[ext_resource type="Texture2D" uid="uid://bhd511uol6cq8" path="res://foni-papik-pro-tkkz-p-kartinki-politsiya-na-prozrachnom-fone-12.png" id="4_272bh"]
+[ext_resource type="Script" uid="uid://5yj7ceaumiax" path="res://police.gd" id="4_lquwl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ji8o"]
+size = Vector2(2660, 662)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t5xdy"]
+size = Vector2(367, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oa0ww"]
+size = Vector2(407, 171)
+
+[node name="Node2D" type="Node2D" unique_id=1970563380]
+
+[node name="Platform" type="StaticBody2D" parent="." unique_id=297776069]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=8494565]
+position = Vector2(-26, 321)
+shape = SubResource("RectangleShape2D_2ji8o")
+
+[node name="ColorRect" type="ColorRect" parent="Platform" unique_id=366333746]
+offset_left = -1091.0
+offset_top = -19.0
+offset_right = 1303.0
+offset_bottom = 646.0
+color = Color(0, 1, 0.45882353, 1)
+
+[node name="LadaCar" type="CharacterBody2D" parent="." unique_id=1841776280]
+script = ExtResource("1_1bvp3")
+
+[node name="George" type="Sprite2D" parent="LadaCar" unique_id=355233406]
+position = Vector2(251.875, 40.25001)
+scale = Vector2(0.100085944, 0.10249997)
+texture = ExtResource("2_lquwl")
+
+[node name="Jiga" type="Sprite2D" parent="LadaCar" unique_id=239587780]
+position = Vector2(264, 51)
+scale = Vector2(0.087974995, 0.11945)
+texture = ExtResource("3_7mycd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LadaCar" unique_id=1844086223]
+position = Vector2(266, 72)
+shape = SubResource("RectangleShape2D_t5xdy")
+
+[node name="Camera2D" type="Camera2D" parent="LadaCar" unique_id=1499149626]
+
+[node name="Police" type="CharacterBody2D" parent="." unique_id=723313941]
+script = ExtResource("4_lquwl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Police" unique_id=400652342]
+position = Vector2(762.5, 71.5)
+shape = SubResource("RectangleShape2D_oa0ww")
+
+[node name="PoliceCar" type="Sprite2D" parent="Police" unique_id=572816021]
+position = Vector2(766, 74)
+scale = Vector2(0.21462762, 0.22484073)
+texture = ExtResource("4_272bh")
+
+[node name="Area2D" type="Area2D" parent="Police" unique_id=782502463]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Police/Area2D" unique_id=1045228969]
+position = Vector2(758.5, 71.5)
+shape = SubResource("RectangleShape2D_oa0ww")
